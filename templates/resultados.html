@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS:GO Predictor - Resultados</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --purple-gradient: linear-gradient(135deg, #8e2de2, #4a00e0);
+            --dark-bg: #0f0c29;
+            --card-bg: #1b1b2f;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #24243e, #0f0c29, #302b63);
+            min-height: 100vh;
+            color: #e0e0e0;
+            display: flex;
+            align-items: center; /* Centrado vertical */
+            padding: 30px 0;
+        }
+
+        .main-card {
+            background-color: var(--card-bg);
+            border: none;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            overflow: hidden;
+        }
+
+        .card-header-results {
+            background: var(--card-bg);
+            padding: 30px;
+            text-align: center;
+            /* Borde inferior degradado */
+            border-bottom: 4px solid transparent;
+            border-image: var(--purple-gradient) 1;
+            border-image-slice: 1;
+        }
+
+        .gradient-text {
+            background: var(--purple-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        /* Estilos de la barra de progreso */
+        .progress-container {
+            background-color: #0f0c29; /* Fondo oscuro para la barra */
+            border-radius: 30px;
+            padding: 5px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+            height: 45px;
+        }
+
+        .barra-animada {
+            width: var(--porcentaje, 0%);
+            height: 100%;
+            background: var(--purple-gradient); /* Barra morada */
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 0 15px rgba(142, 45, 226, 0.5); /* Resplandor morado */
+            transition: width 1.8s cubic-bezier(0.22, 0.61, 0.36, 1); /* Animación suave */
+        }
+
+        .metric-box {
+            background-color: #232336;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(142, 45, 226, 0.1);
+            height: 100%;
+        }
+
+        .btn-outline-purple {
+            color: #a749f5;
+            border: 2px solid #a749f5;
+            font-weight: 600;
+            border-radius: 50px;
+            padding: 12px 30px;
+            transition: all 0.3s;
+        }
+
+        .btn-outline-purple:hover {
+            background: var(--purple-gradient);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 5px 15px rgba(142, 45, 226, 0.4);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+            
+            <div class="card main-card">
+                <div class="card-header-results">
+                    <h3 class="mb-0 text-uppercase fw-bold text-white"><i class="fa-solid fa-flag-checkered me-2"></i>Análisis de Ronda</h3>
+                </div>
+
+                <div class="card-body p-5 text-center">
+                    
+                    <p class="text-white-50 mb-1 text-uppercase fw-bold ls-2">Probabilidad de Victoria</p>
+                    
+                    <h1 class="display-2 gradient-text mb-4">
+                        {{ res.prob_victoria_txt }}
+                    </h1>
+                    
+                    <div class="progress-container mb-5">
+                        <div class="barra-animada" style="--porcentaje: {{ res.prob_victoria_val | default(0) }}%;">
+                             <span><i class="fa-solid fa-trophy me-2 opacity-50"></i>Win Rate</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-5 opacity-25">
+                        <hr class="flex-grow-1 border-light">
+                        <span class="mx-3 text-light"><i class="fa-solid fa-chart-simple"></i></span>
+                        <hr class="flex-grow-1 border-light">
+                    </div>
+
+                    <div class="row g-4 mb-5">
+                        <div class="col-6">
+                            <div class="metric-box">
+                                <i class="fa-solid fa-skull fa-2x mb-3 gradient-text opacity-75"></i>
+                                <h5 class="text-white-50 mb-2 fw-normal">Kills Estimadas</h5>
+                                <h2 class="display-5 fw-bold text-white mb-0">{{ res.kills }}</h2>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="metric-box">
+                                <i class="fa-solid fa-shield-halved fa-2x mb-3 gradient-text opacity-75"></i>
+                                <h5 class="text-white-50 mb-2 fw-normal">Supervivientes</h5>
+                                <h2 class="display-5 fw-bold text-white mb-0"> {{ res.supervivientes }}</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <a href="/" class="btn btn-outline-purple btn-lg">
+                            <i class="fa-solid fa-rotate-left me-2"></i> ANALIZAR OTRA RONDA
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const barra = document.querySelector('.barra-animada');
+        // Un pequeño retraso para asegurar que la transición de CSS se note
+        setTimeout(() => {
+             // Forzamos un pequeño repintado si es necesario, aunque la variable CSS suele bastar
+             barra.style.opacity = 1;
+        }, 100);
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS:GO Predictor - Configuración</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --purple-gradient: linear-gradient(135deg, #8e2de2, #4a00e0);
+            --dark-bg: #0f0c29;
+            --card-bg: #1b1b2f;
+            --input-bg: #2a2a40;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #24243e, #0f0c29, #302b63);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+
+        .main-card {
+            background-color: var(--card-bg);
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            overflow: hidden; /* Para que el header no se salga */
+        }
+
+        .card-header-custom {
+            background: var(--card-bg);
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            /* Línea superior de color */
+            border-top: 5px solid transparent;
+            border-image: var(--purple-gradient) 1;
+            border-image-slice: 1;
+        }
+
+        .gradient-text {
+            background: var(--purple-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .section-title {
+            color: #fff;
+            font-weight: 600;
+            border-bottom: 2px solid rgba(142, 45, 226, 0.3); /* Línea morada sutil */
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            margin-top: 20px;
+        }
+
+        /* Estilos personalizados para Inputs y Selects */
+        .form-control, .form-select {
+            background-color: var(--input-bg);
+            border: 1px solid transparent;
+            color: #fff;
+            border-radius: 12px;
+            padding: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: var(--input-bg);
+            border-color: #8e2de2; /* Borde morado al hacer click */
+            box-shadow: 0 0 10px rgba(142, 45, 226, 0.3);
+            color: #fff;
+        }
+        
+        .form-control::placeholder { color: #6c757d; }
+        .form-label { color: #b3b3b3; font-size: 0.9rem; margin-bottom: 8px;}
+        .input-group-text {
+            background-color: #3a3a50;
+            color: #fff;
+            border: none;
+        }
+
+        /* Botón Principal */
+        .btn-purple-gradient {
+            background: var(--purple-gradient);
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(142, 45, 226, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-purple-gradient:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(142, 45, 226, 0.6);
+            color: white;
+        }
+
+        /* Pequeños ajustes a los inputs numéricos de armas */
+        .weapon-input { text-align: center; font-weight: bold; font-size: 1.1rem;}
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card main-card">
+                
+                <div class="card-header-custom">
+                    <h2 class="mb-1 gradient-text"><i class="fa-solid fa-crosshairs me-2"></i>CS:GO Predictor</h2>
+                    <small class="text-white-50">Simulador Táctico con IA</small>
+                </div>
+                
+                <div class="card-body p-5">
+                    
+                    <form method="POST" action="/predecir">
+                        
+                        <h5 class="section-title"><i class="fa-solid fa-coins me-2 text-purple"></i>1. Economía y Equipo</h5>
+                        <div class="row mb-4 g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Dinero Equipo ($)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa-solid fa-dollar-sign"></i></span>
+                                    <input type="number" name="equipment_value" class="form-control" placeholder="Ej: 24000" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Diferencia vs Rival ($)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa-solid fa-scale-balanced"></i></span>
+                                    <input type="number" name="diff_value" class="form-control" placeholder="Ej: 500" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Tipo de Compra</label>
+                                <select name="eco_buy" class="form-select">
+                                    <option value="0">Full Buy (Armado)</option>
+                                    <option value="1">Eco (Ahorro)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <h5 class="section-title"><i class="fa-solid fa-chess-knight me-2 text-purple"></i>2. Estrategia</h5>
+                        <div class="row mb-4 g-3">
+                            <div class="col-6">
+                                <label class="form-label">Bando</label>
+                                <select name="team_side" class="form-select">
+                                    <option value="0">Counter-Terrorist (CT)</option>
+                                    <option value="1">Terrorist (T)</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Mapa</label>
+                                <select name="map_name" class="form-select">
+                                    <option value="Map_de_mirage">Mirage</option>
+                                    <option value="Map_de_inferno">Inferno</option>
+                                    <option value="Map_de_dust2">Dust 2</option>
+                                    <option value="Map_de_nuke">Nuke</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <h5 class="section-title"><i class="fa-solid fa-gun me-2 text-purple"></i>3. Armamento (Total: 5 Jugadores)</h5>
+                        <p class="text-white-50 small mb-3"><i class="fa-solid fa-circle-info me-1"></i> Distribuye las armas entre los 5 jugadores del equipo.</p>
+                        
+                        <div class="row g-3 mb-4">
+                            <div class="col-3">
+                                <label class="form-label text-center d-block mb-1"><i class="fa-solid fa-rifle text-white-50"></i> Rifles</label>
+                                <input type="number" name="qty_rifles" class="form-control weapon-input" value="0" min="0" max="5">
+                            </div>
+                            <div class="col-3">
+                                <label class="form-label text-center d-block mb-1"><i class="fa-solid fa-crosshairs text-white-50"></i> AWP</label>
+                                <input type="number" name="qty_snipers" class="form-control weapon-input" value="0" min="0" max="5">
+                            </div>
+                            <div class="col-3">
+                                <label class="form-label text-center d-block mb-1"><i class="fa-solid fa-person-rifle text-white-50"></i> SMGs</label>
+                                <input type="number" name="qty_smg" class="form-control weapon-input" value="0" min="0" max="5">
+                            </div>
+                            <div class="col-3">
+                                <label class="form-label text-center d-block mb-1"><i class="fa-solid fa-gun text-white-50"></i> Pistolas</label>
+                                <input type="number" name="qty_pistols" class="form-control weapon-input" value="5" min="0" max="5">
+                            </div>
+                        </div>
+
+                        <h5 class="section-title"><i class="fa-solid fa-bomb me-2 text-purple"></i>4. Utilidad (Granadas Totales)</h5>
+                        <div class="row mb-5 g-3">
+                            <div class="col-6">
+                                <label class="form-label">Granadas Letales (HE/Molo)</label>
+                                <input type="number" name="lethal_grenades" class="form-control" value="0" min="0" max="10">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Apoyo (Flash/Smoke)</label>
+                                <input type="number" name="non_lethal_grenades" class="form-control" value="0" min="0" max="20">
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-purple-gradient btn-lg">
+                                <i class="fa-solid fa-robot me-2"></i> EJECUTAR PREDICCIÓN
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
